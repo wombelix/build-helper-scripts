@@ -11,9 +11,20 @@ description: >-
 runs:
   using: 'composite'
   steps:
+    # base and head SHAs exist only on pull_request events
+    - name: Check event
+      shell: bash
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+      run: |
+        if [ "$EVENT_NAME" != "pull_request" ]; then
+          echo "::error::This action runs only on pull_request events, got: $EVENT_NAME"
+          exit 1
+        fi
+
     - name: Install pre-commit
       shell: bash
-      run: pipx install pre-commit
+      run: pipx install pre-commit==4.7.0
 
     # pre-commit diffs from the merge base, so changes on the base branch are ignored
     - name: Run pre-commit on changed files
