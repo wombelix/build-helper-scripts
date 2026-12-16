@@ -40,4 +40,4 @@ runs:
 
     - name: Load secrets from SSM
       shell: bash
-      run: params2env read
+      run: params2env read --format github-env
