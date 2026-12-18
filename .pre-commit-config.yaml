@@ -95,8 +95,8 @@ repos:
     hooks:
       - id: actionlint-docker
   # Renovate
-  #- repo: https://github.com/renovatebot/pre-commit-hooks
-  #  rev: 44.257.7
-  #  hooks:
-  #    - id: renovate-config-validator
-  #      args: [--strict]
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.43.0
+    hooks:
+      - id: renovate-config-validator
+        args: [--strict]
