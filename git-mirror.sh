@@ -43,7 +43,6 @@ git_push_retry () {
 # - Checked out branch is supposed to be mirrored
 # - Passed SSH key has write permissions in remote repo
 #
-# shellcheck disable=SC2317  # Don't warn about unreachable commands in this function
 git_mirror () {
   if [ "$#" -eq "2" ]; then
     # IPv4 only, GitHub hosted runners have no IPv6 connectivity
@@ -72,9 +71,7 @@ git_mirror () {
       return 1
     fi
   else
-    echoerr "Function expects two Arguments!\n" \
-    	"1: path to ssh key\n"
-    	"2: git remote url"
+    echoerr "git_mirror expects two arguments: 1: path to ssh key, 2: git remote url"
   fi
 }
 
