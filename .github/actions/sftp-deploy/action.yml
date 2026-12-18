@@ -41,6 +41,15 @@ runs:
         DEPLOY_EXCLUDE: ${{ inputs.exclude }}
         DEPLOY_DELETE_EXCLUDED: ${{ inputs.delete_excluded }}
       run: |
+        # lftp splits commands on ; && || and newline, | and > redirect output
+        forbidden=$';&|>\n'
+        for value in "$DEPLOY_SOURCE" "$DEPLOY_EXCLUDE"; do
+          if [[ "$value" == *["$forbidden"]* ]]; then
+            echo "::error::source and exclude must not contain ; & | > or a newline"
+            exit 1
+          fi
+        done
+
         export LFTP_PASSWORD="$SFTP_PASSWORD"
         # SFTP_PASSWORD is already masked by params2env (github-env format),
         # but that mask is registered for that exact string value. Re-assert
