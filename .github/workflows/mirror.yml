@@ -66,19 +66,28 @@ jobs:
         uses: wombelix/params2env@main
 
       - name: Fetch SSH deploy key from SSM
+        env:
+          MIRROR_KEY_SSM_PATH: ${{ inputs.mirror_key_ssm_path }}
         run: |
           params2env read \
-            --path "${{ inputs.mirror_key_ssm_path }}" \
+            --path "$MIRROR_KEY_SSM_PATH" \
             --env GIT_DEPLOY_KEY \
             --format github-env
 
       - name: Setup SSH deploy key
         run: |
+          umask 077
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           echo "$GIT_DEPLOY_KEY" > ~/.ssh/git_deploy_key
           chmod 600 ~/.ssh/git_deploy_key
 
       - name: Mirror to platforms
+        env:
+          MIRROR_GITLAB: ${{ inputs.mirror_gitlab }}
+          MIRROR_CODEBERG: ${{ inputs.mirror_codeberg }}
+          MIRROR_SOURCEHUT: ${{ inputs.mirror_sourcehut }}
+          FORGE_USERNAME: ${{ inputs.username }}
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
           cd .build-helper-scripts
           source git-mirror.sh
@@ -86,16 +95,16 @@ jobs:
 
           remotes=()
 
-          if [ "${{ inputs.mirror_gitlab }}" = "true" ]; then
-            remotes+=("git@gitlab.com:${{ inputs.username }}/${{ github.event.repository.name }}.git")
+          if [ "$MIRROR_GITLAB" = "true" ]; then
+            remotes+=("git@gitlab.com:$FORGE_USERNAME/$REPO_NAME.git")
           fi
 
-          if [ "${{ inputs.mirror_codeberg }}" = "true" ]; then
-            remotes+=("git@codeberg.org:${{ inputs.username }}/${{ github.event.repository.name }}.git")
+          if [ "$MIRROR_CODEBERG" = "true" ]; then
+            remotes+=("git@codeberg.org:$FORGE_USERNAME/$REPO_NAME.git")
           fi
 
-          if [ "${{ inputs.mirror_sourcehut }}" = "true" ]; then
-            remotes+=("git@git.sr.ht:~${{ inputs.username }}/${{ github.event.repository.name }}")
+          if [ "$MIRROR_SOURCEHUT" = "true" ]; then
+            remotes+=("git@git.sr.ht:~$FORGE_USERNAME/$REPO_NAME")
           fi
 
           git_mirror_many ~/.ssh/git_deploy_key "${remotes[@]}"
