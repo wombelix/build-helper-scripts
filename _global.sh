@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# SPDX-FileCopyrightText: 2025 Dominik Wombacher
+# SPDX-FileCopyrightText: 2025-2026 Dominik Wombacher
 #
 # SPDX-License-Identifier: MIT
 
@@ -20,14 +20,14 @@ export SSH_GIT_KNOWN_HOSTS_FILE=~/.ssh/git_known_hosts
 
 set_ssh_git_known_hosts () {
   cat > "$SSH_GIT_KNOWN_HOSTS_FILE" <<"EOF"
-# SPDX-FileCopyrightText: 2025 Dominik Wombacher <dominik@wombacher.cc>
+# SPDX-FileCopyrightText: 2025-2026 Dominik Wombacher <dominik@wombacher.cc>
 #
 # SPDX-License-Identifier: CC0-1.0
 
 # GitHub SSH host keys
 # https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
 #
-# 2024-10-27 (match)
+# 2026-12-22 (match)
 # ssh-keygen -lf <(ssh-keyscan github.com 2>/dev/null)
 #   256 SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM github.com (ECDSA)
 #   3072 SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s github.com (RSA)
@@ -39,31 +39,35 @@ github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+V
 # Gitlab SSH host keys
 # https://docs.gitlab.com/ee/user/gitlab_com/#ssh-known_hosts-entries
 #
-# 2024-10-27 (match)
+# 2026-12-22 (match)
 # ssh-keygen -lf <(ssh-keyscan gitlab.com 2>/dev/null)
 #   2048 SHA256:ROQFvPThGrW4RuWLoL9tq9I9zJ42fK4XywyRtbOz/EQ gitlab.com (RSA)
 #   256 SHA256:HbW3g8zUjNSksFbqTiUWPWg2Bq1x8xdGUrliXFzSnUw gitlab.com (ECDSA)
 #   256 SHA256:eUXGGm1YGsMAS7vkcx6JOJdOGHPem5gQp4taiCfCLB8 gitlab.com (ED25519)
+#   512 SHA256:GPQejtZppT30ZIAkUg/zDhPJ8CDF7Zrn7bBE0EJO+co gitlab.com (MLDSA44-ED25519)
 gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf
 gitlab.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCsj2bNKTBSpIYDEGk9KxsGh3mySTRgMtXL583qmBpzeQ+jqCMRgBqB98u3z++J1sKlXHWfM9dyhSevkMwSbhoR8XIq/U0tCNyokEi/ueaBMCvbcTHhO7FcwzY92WK4Yt0aGROY5qX2UKSeOvuP4D6TPqKF1onrSzH9bx9XUf2lEdWT/ia1NEKjunUqu1xOB/StKDHMoX4/OKyIzuS0q/T1zOATthvasJFoPrAjkohTyaDUz2LN5JoH839hViyEG82yB+MjcFV5MU3N1l1QL3cVUCh93xSaua1N85qivl+siMkPGbO5xR/En4iEY6K2XPASUEMaieWVNTRCtJ4S8H+9
 gitlab.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFSMqzJeV9rUzU4kWitGjeR4PWSa29SPqJ1fVkhtj3Hw9xjLVXVYrU9QlYWrOLXBpQ6KWjbjTDTdDkoohFzgbEY=
+gitlab.com ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVA0Uz39fSn2FbwvYI1Le2MiR8Xh7UrNeYM9n4jxTKNhkSqi3UwE1WqE45/Qbj2C8jvfi78FaveeBiz47OTBulQFW6e4AmDvsVfH7fRDjrY5Lcyrz8NgpEYcQncofqsA+ugWwtZ+zZQ/fdr9jxCkhQ3BLjGYFnKJofMOIeQRyQet/x4lwme1Q20AwqcDX/dMFE2bglT68M/86W06ShiQTSFYQV2FlgFdIUJDT4d+tFWVAAm6ywf+cZXHVwqdAqZeAGDLIuvpiqRmx5gb2KJlUwPe4XSGxe/tGIYcuCzRhONY2AX/VNKKHxDltf1p5myKenVRgJrIi3PpwXe12jlmDNDVSI3SCyhf55wTXhYBD/OZsxLDevIsffXcejwVud97h6JyH10NveKQjVa2aewkj01H7OgGx573EKpXe9CnImVZX3KZGYF5X5kcewgr868xjgZ68XdjrPMZvFmKjydQ8jBWz0lv22CD1Mq9UANNrDNRbbTC2UpngOVkGR3Ww+8Kqoa9QxTvuer0pOhBy29O20bEUlNY0z8ili38kgZfLdQA2P8RauifITDULMCF3Sm/70O7HKgz4gGNJxDmps3QVbXEfxjuemPVgCoGrce2ERX8nR1FaULpKAHhTDaB0e8eDWaCi4vcZQXo9RbieGBbwoFaYFbyfeVfvyFyg6hO/bHiyBpOdX7ndEtoLsY5I+lLqGaPFpOfh+8b0OFjRj+O7+jUW0NZXcvAYHZ51dRGImq/e1UK+o4UUrRkjDVE/+6QQuSP4qn07bOY0EHXzFufRwrKPq14ViCwfGbUO1tX+UVEeuvfz1IrcEzaFrNFcUT+CxXwPF/In85eRBoMR6tzvbjDsyZ9fyGNkrjMw92VcOHzBGgUKaMc1tRJZeWZGlwgMjhBKx1sf09Q/99LuqYeHwanRI+8PvjOaeE+gIRaIY9kRBeWbdGgYCj/jjmsjiXtxsEkZGWWiUnUGRMUU2UNIL2DvQ3ZcrM6/hB+QhOmotCM5Rmn2+U5sbvudvpTurpWGWOL7zoDOO5nJYQxEOCNrfPPCrcfdXKJyYhAZ90ibZBZ2DtNqlF56qWlUdQTJX0N6KUt+rWrmw6hVchVhwyjRf2LhYjrLfJvRvHow6jmmJ/5i8u2WcHWR9L30i0KqphNmNoxvB5u8GseTCdyVvHoYSsIzSH50d8pCAvP/GIQr6oAAfAGe3AAlJfwvAPyhKCEiy12ezOElj4i4UPTV7QBe2Jt6G0cYtdrfyPZYfuaoGh1+NCLBq5CaFoOWZxEc3NnX0gj7T040Ai+HMap4Jduure2r4+lSKY/hwe/EqcK7sErtzMvV2SsuE83pc+MEOtvMffN1DQrqLtiRd1tuwYAR5mhn6Gdylr+dNNlNuGzMX7+9salZ4nteChaHawBusSJBYSvQY5VdwxkeKz4QHOxnnv8scgmoqDsVkBKFvRPbLxklqqeN6BLcI4IFWJhX8HWb7VDyWFBxSxoPktyoD6FBrWwGO0d5zuZXieJm9/11ifVONA/PXKxWuPE833hG4wP7YrnXd0MptzEuA2lDDrufDpt9ZkfJBmht94jKAYiFMhT+qMn9lJnhj/7h8rb9Gx5FCsGRg9H2yblaffyVQHUT1zYJm4Nl+Krj8ovZ7oG+bQ0iXcTRmvxJwI6dZ2hLgf7WgdtH6P/MCFodOMFh6e695QB5g3S3frm5sAGPSg9fj7mtIEunrqPRul1RUMi1E89MdUroq1kD8GprQsvrBtOOmK3wsTvx5Iz8V+U6Ht+5wIPeXydfGEoDdREsso80yHCF9o
 
 # Codeberg SSH host keys
 # https://docs.codeberg.org/security/ssh-fingerprint/
 #
-# 2024-10-27 (match)
+# 2026-12-22 (match)
 # ssh-keygen -lf <(ssh-keyscan codeberg.org 2>/dev/null)
 #   2048 SHA256:6QQmYi4ppFS4/+zSZ5S4IU+4sa6rwvQ4PbhCtPEBekQ codeberg.org (RSA)
 #   256 SHA256:T9FYDEHELhVkulEKKwge5aVhVTbqCW0MIRwAfpARs/E codeberg.org (ECDSA)
 #   256 SHA256:mIlxA9k46MmM6qdJOdMnAQpzGxF4WIVVL+fj+wZbw0g codeberg.org (ED25519)
+#   512 SHA256:3PFfeqF2HP1uaeJWdpcWMMRLsNy4TtcU0sdOZuJVgVo codeberg.org (MLDSA44-ED25519)
 codeberg.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIVIC02vnjFyL+I4RHfvIGNtOgJMe769VTF1VR4EB3ZB
 codeberg.org ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBL2pDxWr18SoiDJCGZ5LmxPygTlPu+cCKSkpqkvCyQzl5xmIMeKNdfdBpfbCGDPoZQghePzFZkKJNR/v9Win3Sc=
-codeberg.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC8hZi7K1/2E2uBX8gwPRJAHvRAob+3Sn+y2hxiEhN0buv1igjYFTgFO2qQD8vLfU/HT/P/rqvEeTvaDfY1y/vcvQ8+YuUYyTwE2UaVU5aJv89y6PEZBYycaJCPdGIfZlLMmjilh/Sk8IWSEK6dQr+g686lu5cSWrFW60ixWpHpEVB26eRWin3lKYWSQGMwwKv4LwmW3ouqqs4Z4vsqRFqXJ/eCi3yhpT+nOjljXvZKiYTpYajqUC48IHAxTWugrKe1vXWOPxVXXMQEPsaIRc2hpK+v1LmfB7GnEGvF1UAKnEZbUuiD9PBEeD5a1MZQIzcoPWCrTxipEpuXQ5Tni4mN
+codeberg.org ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVA6RaMlNac6l8wqM7KUrSVywWKAs/25ONOor/vvQFtLQfzdVZC8c9EYk8F2FzhPguovsD+XcOoNGLdfaMY7U9b1a8FAVdxa59FhDafSC6WJ2w4l6Uy3PB49JBqQrk6+6wJO1U+XhX5awIbx8BlYivyo0IL/s/HO4v6jzSqZbS9Z5mb8dr4q4FkLgTJRNfAvydw+meusbIsElvpMpgBPVRODXmYv1p1m7L7bv7oonOAeP4pfxJTvakYKUGV8VqH8aHs908HCDe4on6QDRKtf4+Wi3uB3/zelLkph+aXeynyCHYoBtCWpof4LLKwIVRph9lcihffpa+AEcTQZj0N4Zq3Vy23wZU4QU53YOGx0nu1wcbsFBXBop0cOniyQ5Z/hD67aRSDSONFxWMcssMKhk/yYlp4HYKsh+iCvqmowAJSSpG6iAQOcHWBCvVUQ2+xzD+FSkOs0qpFfygqp6mCZdW+Dh/Q9bJh3Re3e51A3K9fGdYMdBWaCPYntiybKAZDfAMHVi6XhsOfCqmv+remAOwM48FfSZXlr8l/u7iDwlpaaChBKaSoWXwRFNpBa+S1qEOlk9J+hAArBsSmH4iyZ+nHWtoCjHWyjbWA02hxV14GL313yXBFW/DOrSRTzPI2FuDTnOrZt207EVwo+eQe3jeUAK8SpAdRXmgr2mNG9TiWQIZAvqNi5mbVIIe0WNAb/WHYAxTsdINEuu3Ut6u6odWb17REnEFvy2bnKU7VPpWjiR0rPFAnIKXP8n2gOoL4gtZOzaOkWsZhMNRZz50a8p161K1TYORAiB4w31vfaw1irGgTHuQYXyjdHkL1PMc1WxaYdKg0muMV46x8ETrByqrTU2XGSYanE28z7jOz/V2O+CDlEH3bZGq7GYFqVebvSZm/cYeUkUOWo78/5AmmBJHlfCUUftymvggWIUgcY8O6rPaIcJTfbjYjrPpgDqXpSlwEXeEwcihvUi+YLV972soOXneSu6coUtmnVCGRyTZyC8p2S9EL6fXaXHdTXWDEp8eAwro0rlfc8I5wGW1IxFYQmNXccKzGCeGB7TOIkVGOy9LeVlDjof2iSVCdq1ozpA+BFyBhxVxR9+O7LKR9a+nbmlG7PegS6G7UqsPgcI94RBWmGS2RF7QN94Qx3QadB+P3pzXn88XA93bod/YvDEtg53hDMSo2o7i9QLR3KH20fPpT8j5vr3Vrpkj9eO4l3pcvWSFWVjytjF6v+4gyPJNjx3M4yU0mzARsc1eGwf3frjoOf+MmXSydkevR1KAWnKrCPdoOFF6jLDIoa5rs+TnZkA1Yh/7edj+IoktYEUh2VhmM2RjQS0O48XpiBjSlyiDl6X8y96AFOYqmZIZ7Z8oAYahyZPcoDPrcnj6Py767wcyqiYLrQ7RKLE6j/Ar1Lm10hSdQm1eRqZPv6srqfF65eqXhRacSx3Zue4CzIYcRzOAPo1tWxz7rQyrYz8E4aTqrIjGxJTINBJ1RgpjisfrVREeB/R+pDB9koI6jLcGvwWQhUNXVSbQLZTLJLsM7/nEZRKo7PyFoqo6qsM0CG1crCkltYxuo1rNffHwb3EqL14WhNC0TYCDCXz2fyBp6ZRVoBffRC3Ed5OsuZVAcHEwlEGEunny2dhfKOZHeYOoQnvwe+v6bHoaM/eGaT+54jYyD8b7VSKccxOtRpm2sOgupV5/cxbhS1TfbyZYxIcvJ27jEG2vJj1HmwogLsmboKETyp6qOebAH1uCpe9mnd6PugSoHX2eQmJAD9D4ouTpDm3C8kdSyQFtJWEXbswswAskO
+codeberg.org ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC8hZi7K1/2E2uBX8gwPRJAHvRAob+3Sn+y2hxiEhN0buv1igjYFTgFO2qQD8vLfU/HT/P/rqvEeTvaDfY1y/vcvQ8+YuUYyTwE2UaVU5aJv89y6PEZBYycaJCPdGIfZlLMmjilh/Sk8IWSEK6dQr+g686lu5cSWrFW60ixWpHpEVB26eRWin3lKYWSQGMwwKv4LwmW3ouqqs4Z4vsqRFqXJ/eCi3yhpT+nOjljXvZKiYTpYajqUC48IHAxTWugrKe1vXWOPxVXXMQEPsaIRc2hpK+v1LmfB7GnEGvF1UAKnEZbUuiD9PBEeD5a1MZQIzcoPWCrTxipEpuXQ5Tni4mN
 
 # sr.ht SSH host keys
 # https://man.sr.ht/git.sr.ht/#ssh-host-keys
 #
-# 2025-07-06 (match)
+# 2026-12-22 (match)
 # ssh-keygen -lf <(ssh-keyscan git.sr.ht 2>/dev/null)
 #   2048 SHA256:rvz/I0S1T/9If9+/CU0HDTF8AV4MPu5Gkkxsb7vUTH4 git.sr.ht (RSA)
 #   256 SHA256:1nUUjsHH0qwfjI3dYFWlXTjPUP/Un1oo6wfu9YL8tCQ git.sr.ht (ECDSA)
