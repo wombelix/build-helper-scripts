@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Dominik Wombacher <dominik@wombacher.cc>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+paths:
+  .github/workflows/mirror.yml:
+    ignore:
+      # actionlint 1.7.12 does not know job.workflow_sha yet
+      - 'property "workflow_sha" is not defined'
