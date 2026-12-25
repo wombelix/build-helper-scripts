@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+# SPDX-FileCopyrightText: 2026 Dominik Wombacher <dominik@wombacher.cc>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+version: '3'
+
+tasks:
+  default:
+    cmd: task --list
+    silent: true
+
+  release:
+    desc: Create release (Changelog, Git tag, push)
+    cmds:
+      - cz bump
+      - git push origin main
+      - git push origin --tags
